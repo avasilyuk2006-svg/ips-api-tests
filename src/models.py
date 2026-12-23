@@ -4,11 +4,11 @@ from typing import List, Optional
 
 class PumpStateResponse(BaseModel):
     is_on: bool
-    current_glucose_value: float
+    current_glucose_value: Optional[float] = None
     glucose_level: str
     alert_level: str
     bolus_status: str
-    basal_speed_pct: float
+    basal_speed_pc: float
     manual_action_required: bool
     message: str
     action_message: str
@@ -34,6 +34,17 @@ class AlertRequest(BaseModel):
 class ResetBlockResponse(BaseModel):
     status: str
     message: str
+
+
+class BolusDeliverResponse(BaseModel):
+    status: str
+    message: str
+
+
+class TelemetryRequest(BaseModel):
+    glucose_value: float
+    glucose_unit: str
+    timestamp: str
 
 
 class ValidationErrorDetail(BaseModel):
